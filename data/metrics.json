@@ -1,0 +1,271 @@
+{
+  "rows": 11713045,
+  "users": 1000,
+  "dates": 31,
+  "first": 20220408,
+  "last": 20220508,
+  "main": {
+    "base": 983,
+    "active": 983,
+    "high": 493,
+    "threshold": 1094,
+    "both": 42,
+    "comment": {
+      "total": [
+        123,
+        23
+      ],
+      "buckets": [
+        [
+          5,
+          0
+        ],
+        [
+          19,
+          1
+        ],
+        [
+          44,
+          10
+        ],
+        [
+          55,
+          12
+        ]
+      ],
+      "ranks": {
+        "20": {
+          "k": 25,
+          "volume": 4,
+          "scene": 4,
+          "common": 5,
+          "common_hit": 0,
+          "signal": 25,
+          "vReach": 23,
+          "vNatural": 3,
+          "sReach": 24,
+          "sNatural": 4
+        },
+        "30": {
+          "k": 37,
+          "volume": 7,
+          "scene": 7,
+          "common": 10,
+          "common_hit": 1,
+          "signal": 37,
+          "vReach": 34,
+          "vNatural": 6,
+          "sReach": 35,
+          "sNatural": 6
+        },
+        "50": {
+          "k": 62,
+          "volume": 10,
+          "scene": 12,
+          "common": 32,
+          "common_hit": 4,
+          "signal": 62,
+          "vReach": 57,
+          "vNatural": 8,
+          "sReach": 60,
+          "sNatural": 11
+        }
+      }
+    },
+    "follow": {
+      "total": [
+        125,
+        36
+      ],
+      "buckets": [
+        [
+          2,
+          0
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          28,
+          10
+        ],
+        [
+          85,
+          24
+        ]
+      ],
+      "ranks": {
+        "20": {
+          "k": 25,
+          "volume": 7,
+          "scene": 4,
+          "common": 8,
+          "common_hit": 1,
+          "signal": 25,
+          "vReach": 23,
+          "vNatural": 6,
+          "sReach": 25,
+          "sNatural": 4
+        },
+        "30": {
+          "k": 38,
+          "volume": 10,
+          "scene": 11,
+          "common": 15,
+          "common_hit": 4,
+          "signal": 38,
+          "vReach": 34,
+          "vNatural": 8,
+          "sReach": 38,
+          "sNatural": 11
+        },
+        "50": {
+          "k": 63,
+          "volume": 13,
+          "scene": 17,
+          "common": 34,
+          "common_hit": 9,
+          "signal": 63,
+          "vReach": 58,
+          "vNatural": 10,
+          "sReach": 62,
+          "sNatural": 16
+        }
+      }
+    },
+    "union": 206
+  },
+  "check": {
+    "base": 994,
+    "active": 992,
+    "high": 496,
+    "threshold": 1099,
+    "both": 43,
+    "comment": {
+      "total": [
+        125,
+        21
+      ],
+      "buckets": [
+        [
+          1,
+          0
+        ],
+        [
+          26,
+          2
+        ],
+        [
+          45,
+          7
+        ],
+        [
+          53,
+          12
+        ]
+      ],
+      "ranks": {
+        "20": {
+          "k": 25,
+          "volume": 3,
+          "scene": 5,
+          "common": 4,
+          "common_hit": 0,
+          "signal": 25,
+          "vReach": 22,
+          "vNatural": 3,
+          "sReach": 24,
+          "sNatural": 4
+        },
+        "30": {
+          "k": 38,
+          "volume": 5,
+          "scene": 7,
+          "common": 11,
+          "common_hit": 2,
+          "signal": 38,
+          "vReach": 35,
+          "vNatural": 5,
+          "sReach": 37,
+          "sNatural": 6
+        },
+        "50": {
+          "k": 63,
+          "volume": 13,
+          "scene": 15,
+          "common": 36,
+          "common_hit": 11,
+          "signal": 63,
+          "vReach": 58,
+          "vNatural": 12,
+          "sReach": 62,
+          "sNatural": 14
+        }
+      }
+    },
+    "follow": {
+      "total": [
+        123,
+        47
+      ],
+      "buckets": [
+        [
+          1,
+          0
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          26,
+          10
+        ],
+        [
+          89,
+          32
+        ]
+      ],
+      "ranks": {
+        "20": {
+          "k": 25,
+          "volume": 12,
+          "scene": 10,
+          "common": 8,
+          "common_hit": 5,
+          "signal": 25,
+          "vReach": 20,
+          "vNatural": 8,
+          "sReach": 24,
+          "sNatural": 10
+        },
+        "30": {
+          "k": 37,
+          "volume": 16,
+          "scene": 16,
+          "common": 14,
+          "common_hit": 7,
+          "signal": 37,
+          "vReach": 31,
+          "vNatural": 11,
+          "sReach": 36,
+          "sNatural": 16
+        },
+        "50": {
+          "k": 62,
+          "volume": 23,
+          "scene": 26,
+          "common": 34,
+          "common_hit": 12,
+          "signal": 62,
+          "vReach": 56,
+          "vNatural": 18,
+          "sReach": 61,
+          "sNatural": 26
+        }
+      }
+    },
+    "union": 205
+  }
+}

@@ -1,0 +1,8 @@
+raw/
+.lib/
+.venv/
+__pycache__/
+node_modules/
+.env*
+*.zip
+*.tar.gz
