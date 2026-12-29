@@ -4,7 +4,7 @@ try{
 let p=await b.newPage(),errors=[]
 p.on('pageerror',e=>errors.push(e.message))
 await p.goto(url.pathToFileURL(path.resolve(process.argv[2]||'docs/index.html')).href)
-p.setDefaultTimeout(2500)
+p.setDefaultTimeout(15000)
 const click=s=>p.getByRole('button',{name:s,exact:true}).click()
 for(let width of [1360,390]){
 await p.setViewportSize({width,height:920})

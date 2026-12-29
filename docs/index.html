@@ -1,58 +1,102 @@
 <!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>从观看到互动 · 快手产品运营案例</title>
+<title>快手短视频用户互动分析</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f5f1;color:#202923;font:15px/1.7 "Segoe UI","Microsoft YaHei",sans-serif;--g:#116552;--o:#b94724;--l:#dedfd7}header{background:#153d36;color:white}header>div,main,footer{width:min(1160px,92%);margin:auto}.row,nav,header>div,.tabs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.between,header>div{justify-content:space-between}header>div{min-height:74px}b{font-weight:650}.logo{font:bold 19px Arial;letter-spacing:.6px}.logo:before{content:'◉';color:#ffad78;font-size:24px;vertical-align:-1px;margin-right:10px}button,select{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid var(--l);border-radius:8px;padding:6px 14px}button:hover,select:hover{border-color:#178974}button.on,.primary{color:white;background:var(--g);border-color:var(--g)}nav button{background:none;border:0;border-radius:0;padding:22px 10px;color:#c5d7d0}nav button.on{background:none;color:white;box-shadow:inset 0 -3px #ffad78}
-main{padding:34px 0 16px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,38px);line-height:1.35;letter-spacing:-1px;margin:4px 0 8px}h2{font-size:20px;line-height:1.55}h3{font-size:16px}p{color:#58645e;margin-top:7px}small,.muted,footer{font-size:13px;color:#657169}.tag{color:var(--o);font-weight:700;letter-spacing:1.2px;font-size:13px}.hero{margin-bottom:25px}.grid,.tiles{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}.tiles{grid-template-columns:repeat(4,1fr);gap:12px}.tiles article,article,.note{border:1px solid var(--l);background:white;border-radius:15px;padding:23px}.tiles article{padding:17px 21px}.big{display:block;font:600 35px/1.4 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;margin:2px 0}.tiles article:last-child{background:#e0eee6;border-color:#c6dbce;color:var(--g)}.note{background:#fff0df;border-color:#f1dbbf;color:#66381b;margin:16px 0}.dark{background:#153d36;color:white;border:0}.dark p,.dark small{color:#d4e3dd}.dark .tag{color:#ffbd94}.rule{border-top:1px solid var(--l);padding-top:15px;margin-top:16px}.bar{background:#eff1ee;height:11px;border-radius:8px;overflow:hidden;margin:6px 0 15px}.bar i{display:block;height:100%;background:var(--g);border-radius:8px}.bar i.grey{background:#9caea7}.bar i.orange{background:#d86a3e}.score{font-size:23px;line-height:1.4;margin:12px 0;color:var(--g);font-weight:bold}.pill{font-size:13px;color:var(--g);background:#e1f0e8;padding:3px 9px;border-radius:6px}.panel{margin-bottom:18px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:9px;border-bottom:1px solid #e6e8e4}th{font-size:13px;color:#657169}td:first-child,th:first-child{text-align:left}details{margin:16px 0;background:white;border:1px solid var(--l);border-radius:12px;padding:16px 20px}summary{cursor:pointer;font-weight:600}a{color:var(--g)}footer{border-top:1px solid var(--l);padding:15px 0 30px}.phone{width:min(100%,318px);margin:auto;min-height:430px;background:#fff;border:7px solid #1a2521;border-radius:30px;padding:16px;box-shadow:0 12px 32px #172a2220;font-size:14px}.pic{height:120px;background:linear-gradient(170deg,transparent 65%,#163f3c 66%),linear-gradient(20deg,#507969 42%,transparent 43%),radial-gradient(circle at 75% 32%,#ffe8aa 0 10%,transparent 11%),linear-gradient(#f4b08a,#ffe4bd);border-radius:10px;margin:12px 0}.phone button{font-size:13px;padding:6px 9px}.phone input{width:100%;margin-top:10px;padding:10px;border-radius:9px;border:1px solid var(--l)}.hint{padding:12px;background:#edf4ef;border-radius:10px;margin-top:10px}.phone .rule{margin:9px 0}.steps{padding-left:21px}.steps li{padding:5px 0}strong{color:var(--g)}@media(max-width:800px){.grid{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}header>div{padding:9px 0 0;gap:0}nav{width:100%;justify-content:space-between;gap:0}nav button{font-size:14px;padding:10px 2px}article,.tiles article{padding:15px}.big{font-size:27px}main{padding-top:20px}.tabs{gap:6px}.tabs button,select{padding:6px 9px;font-size:13px}td,th{padding:7px 3px;font-size:13px}body{font-size:14px}.hero{margin-bottom:16px}}
+*{box-sizing:border-box}
+body{margin:auto;color:#22262c;font:15px/1.85 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--ink:#2256a0;--line:#dce1e7;font-variant-numeric:tabular-nums}
+header{border-bottom:1px solid var(--line)}
+header>div,main,footer{width:min(990px,90%);margin:auto}
+.row,header>div,nav,.tabs{display:flex;gap:13px;align-items:center;flex-wrap:wrap}
+.between,header>div{justify-content:space-between}
+nav{gap:26px}
+button,select,input{font:inherit;color:inherit;background:white;border:1px solid var(--line);padding:4px 13px;border-radius:4px}
+button,select,summary{cursor:pointer}
+button:hover,select:hover{color:var(--ink);border-color:var(--ink)}
+nav button{border:none;padding:18px 0;color:#545f6b;border-radius:0}
+nav .on{box-shadow:inset 0 -2px;color:var(--ink);font-weight:600}
+.tabs{gap:0}
+.tabs button{border-radius:0;margin-left:-1px;font-size:14px}
+.tabs .on,.primary{background:var(--ink);color:white;border-color:var(--ink)}
+main{padding:40px 0}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(25px,3vw,34px);line-height:1.45;letter-spacing:-.6px}
+h2{font-size:19px;line-height:1.5;margin-bottom:10px}
+h3{font-size:16px}
+p{margin-top:9px;color:#38424c}
+small,footer,.tag{font-size:13px;color:#626d79}
+.hero{max-width:850px;margin-bottom:28px}
+.hero p{font-size:16px;line-height:1.9}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.grid>article,.section{border-top:1px solid var(--line);padding-top:22px;margin-top:28px}
+.rule,details{border-top:1px solid var(--line);margin-top:18px;padding-top:15px}
+summary{color:var(--ink)}
+a,.link,strong{color:var(--ink)}
+.link{border:none;padding:0;margin-top:12px;font-weight:600}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+td,th{text-align:right;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-size:14px;font-weight:500;color:#4c5967;background:#f5f7fa}
+td:first-child,th:first-child{text-align:left}
+.bar{height:8px;background:#edf0f4;margin:6px 0 16px}
+.bar i{display:block;background:#416eab;height:100%}
+.bar .grey{background:#8998ac}
+.panel{margin-bottom:18px}
+.phone{width:min(100%,320px);margin:auto;border:1px solid #adb4bf;padding:18px;border-radius:19px;font-size:14px}
+.pic{height:120px;background:linear-gradient(170deg,transparent 65%,#163f3c 66%),linear-gradient(20deg,#507969 42%,transparent 43%),radial-gradient(circle at 75% 32%,#ffe8aa 0 10%,transparent 11%),linear-gradient(#f4b08a,#ffe4bd);border-radius:6px;margin:12px 0}
+.phone input{width:100%;margin-top:10px}
+.phone button{font-size:14px}
+.hint{background:#f1f5fb;padding:12px;margin-top:12px}
+.steps{padding-left:20px}.steps li{margin-bottom:12px}
+footer{padding:15px 0 28px;border-top:1px solid var(--line)}
+@media(max-width:760px){header>div{padding-top:12px;gap:0}nav{width:100%;gap:0;justify-content:space-between}nav button{padding:10px 0;font-size:14px}.grid{grid-template-columns:1fr;gap:0}main{padding:24px 0}td,th{padding:9px 4px;font-size:13px}.row{gap:7px}.tabs button{padding:4px 10px}.hero p{font-size:15px}h2{font-size:17px}}
 </style>
-<header><div><span class="logo">KUAI <span style="font-weight:400">/ 互动研究</span></span><nav id="nav"></nav></div></header>
+<header><div><b>快手短视频用户互动分析</b><nav id="nav"></nav></div></header>
 <main id="app"></main>
-<footer>独立产品运营案例 · 非快手官方产品　|　数据源 <a href="https://kuairand.com/">KuaiRand-1K</a> · Gao 等，CIKM 2022　|　聚合分析与改编数据 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer>
+<footer>个人研究，未在快手上线　·　<a href="https://kuairand.com/">KuaiRand-1K</a>（Gao 等，CIKM 2022）　·　聚合数据 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer>
 <script>
 const D={"rows": 11713045, "users": 1000, "dates": 31, "first": 20220408, "last": 20220508, "main": {"base": 983, "active": 983, "high": 493, "threshold": 1094, "both": 42, "comment": {"total": [123, 23], "buckets": [[5, 0], [19, 1], [44, 10], [55, 12]], "ranks": {"20": {"k": 25, "volume": 4, "scene": 4, "common": 5, "common_hit": 0, "signal": 25, "vReach": 23, "vNatural": 3, "sReach": 24, "sNatural": 4}, "30": {"k": 37, "volume": 7, "scene": 7, "common": 10, "common_hit": 1, "signal": 37, "vReach": 34, "vNatural": 6, "sReach": 35, "sNatural": 6}, "50": {"k": 62, "volume": 10, "scene": 12, "common": 32, "common_hit": 4, "signal": 62, "vReach": 57, "vNatural": 8, "sReach": 60, "sNatural": 11}}}, "follow": {"total": [125, 36], "buckets": [[2, 0], [10, 2], [28, 10], [85, 24]], "ranks": {"20": {"k": 25, "volume": 7, "scene": 4, "common": 8, "common_hit": 1, "signal": 25, "vReach": 23, "vNatural": 6, "sReach": 25, "sNatural": 4}, "30": {"k": 38, "volume": 10, "scene": 11, "common": 15, "common_hit": 4, "signal": 38, "vReach": 34, "vNatural": 8, "sReach": 38, "sNatural": 11}, "50": {"k": 63, "volume": 13, "scene": 17, "common": 34, "common_hit": 9, "signal": 63, "vReach": 58, "vNatural": 10, "sReach": 62, "sNatural": 16}}}, "union": 206}, "check": {"base": 994, "active": 992, "high": 496, "threshold": 1099, "both": 43, "comment": {"total": [125, 21], "buckets": [[1, 0], [26, 2], [45, 7], [53, 12]], "ranks": {"20": {"k": 25, "volume": 3, "scene": 5, "common": 4, "common_hit": 0, "signal": 25, "vReach": 22, "vNatural": 3, "sReach": 24, "sNatural": 4}, "30": {"k": 38, "volume": 5, "scene": 7, "common": 11, "common_hit": 2, "signal": 38, "vReach": 35, "vNatural": 5, "sReach": 37, "sNatural": 6}, "50": {"k": 63, "volume": 13, "scene": 15, "common": 36, "common_hit": 11, "signal": 63, "vReach": 58, "vNatural": 12, "sReach": 62, "sNatural": 14}}}, "follow": {"total": [123, 47], "buckets": [[1, 0], [7, 5], [26, 10], [89, 32]], "ranks": {"20": {"k": 25, "volume": 12, "scene": 10, "common": 8, "common_hit": 5, "signal": 25, "vReach": 20, "vNatural": 8, "sReach": 24, "sNatural": 10}, "30": {"k": 37, "volume": 16, "scene": 16, "common": 14, "common_hit": 7, "signal": 37, "vReach": 31, "vNatural": 11, "sReach": 36, "sNatural": 16}, "50": {"k": 62, "volume": 23, "scene": 26, "common": 34, "common_hit": 12, "signal": 62, "vReach": 56, "vNatural": 18, "sReach": 61, "sNatural": 26}}}, "union": 205}}, $=id=>document.getElementById(id), names=['人群洞察','选人回测','交互原型','实验计划'], labels=['评论','关注'], keys=['comment','follow'], signals=['评论区有停留的记录数','进入作者主页的记录数'];
 let page=0,win=0,budget=30,scene=0,version=1;
 const fmt=n=>n.toLocaleString('en-US'),rate=(n,t)=>t?(100*n/t).toFixed(1)+'%':'—',bar=(label,n,t,cls='',text=fmt(n)+' · '+rate(n,t))=>`<div class="row between"><span>${label}</span><b>${text}</b></div><div class="bar"><i class="${cls}" style="width:${t?n/t*100:0}%"></i></div>`,
-tile=(a,b,c)=>`<article>${a}<b class="big">${b}</b><small>${c}</small></article>`,
 tabs=(items,current,fn)=>'<div class="tabs">'+items.map((s,i)=>`<button class="${i===current?'on':''}" onclick="${fn}(${i});render()">${s}</button>`).join('')+'</div>',
 go=i=>{page=i;window.scrollTo(0,0)},setWin=i=>win=i,setScene=i=>scene=i,setVersion=i=>version=i;
 function render(){
 $('nav').innerHTML=names.map((s,i)=>`<button class="${page===i?'on':''}" onclick="go(${i});render()">${s}</button>`).join('');
 let g=win?D.check:D.main,L=labels[scene],data=g[keys[scene]], [n,h]=data.total, t=data.ranks[budget],delta=t.scene-t.volume;
 const dates=win?'04.18 – 05.01 → 05.02 – 05.08':'04.08 – 04.21 → 04.22 – 04.28';
-let hero=(a,b,c='')=>`<div class="hero"><div class="tag">0${page+1}　/　${names[page]}　·　${page<2?'历史观察':'待验证方案'}</div><div class="row between"><h1>${a}</h1>${c}</div><p>${b}</p></div>`,
+let hero=(a,b,c='')=>`<div class="hero"><div class="row between"><h1>${a}</h1>${c}</div><p>${b}</p></div>`,
 pick=tabs(['主窗口','复核窗口'],win,'setWin'), scen=tabs(['评论区','作者主页'],scene,'setScene');
-let time=`<small>2022 年　观察 14 天 → 验证 7 天　${dates}</small>`;
+let time=`<small>2022 年　${dates}</small>`;
 let html='';
 if(page===0){
-html=hero('从高频观看，到第一次互动','快手短视频 · 找出近期看得多、却没有评论或关注的用户，判断哪些人值得优先试验。',pick)+
-`<div class="tiles">${tile('常规推荐记录',fmt(D.rows),'全期 · '+D.users+' 名用户')+tile('高观看用户',g.high,'观察期长观看 ≥ '+g.threshold+' 次')+tile('双场景沉默',g.both,'评论与关注均为零')+tile('候选用户去重',g.union,'至少一个场景尚未互动')}</div>
-<div class="grid"><article><div class="row between"><h2>沉默发生在哪里？</h2><span class="pill">高观看人群</span></div><p style="margin-bottom:18px">按观察期内是否发生过评论和关注划分，四组互斥。</p>
-${bar('两者都没有',g.both,g.high,'orange')+bar('仅有关注，缺评论',g.comment.total[0]-g.both,g.high)+bar('仅有评论，缺关注',g.follow.total[0]-g.both,g.high)+bar('两者都有',g.high-g.union,g.high,'grey')}${time}</article>
-<article class="dark"><div class="tag">运营决策</div><h2 style="margin-top:7px">同一个人，可能只在一个场景沉默</h2><p>对 ${g.comment.total[0]} 名未评论者，观察他们是否停留在评论区。对 ${g.follow.total[0]} 名未关注者，观察他们是否进入作者主页。</p><p>后 7 天中，分别有 ${g.comment.total[1]} 人自然产生评论、${g.follow.total[1]} 人自然产生关注。两个群体有重合，人数不能直接相加。</p><p>预算有限，按观看次数选人，还是按场景行为选人？</p><button style="margin-top:18px;color:#153d36" onclick="go(1);render()">对比两种选人规则　→</button></article></div>
-<article><div class="tag">跨窗口结论　/　优先试验作者主页</div><h2>场景排序更能找到会回来的人，未必能找到会互动的人</h2>
-<p>2 个窗口 × 2 个场景 × 3 档名额。按场景选人，12 组对照中的再访机会都更多，自然互动人数仅 7 组更多、3 组持平、2 组更少。各组样本有重叠。30% 名额下，作者主页多覆盖 4 人和 5 人，评论区仅多 1 人和 2 人，建议先验证系列预览。</p>
-<table><tr><th>30% 名额</th><th>长看排序再访</th><th>场景排序再访</th><th>多覆盖</th></tr>${keys.map((k,i)=>{const r=g[k].ranks[30];return '<tr><td>'+labels[i]+'</td><td>'+r.vReach+' / '+r.k+'</td><td>'+r.sReach+' / '+r.k+'</td><td>+'+(r.sReach-r.vReach)+' 人</td></tr>'}).join('')}</table>
-<small>再访机会按前期有信号、后期在互动前或未互动时再访且当条无负反馈估计，不等同于实际曝光。</small></article>
-<details><summary>数据口径与适用边界</summary><p>KuaiRand-1K 两份常规推荐日志，2022.04.08 至 05.08，共 ${D.dates} 个有记录的日期。排除随机推荐文件。长观看按 long_view 字段，短于或等于 18 秒的视频需看完，更长的视频至少观看 18 秒。</p><p>本期有日志 ${g.base} 人，有长观看 ${g.active} 人。取正长观看次数的上中位数为门槛，含并列。沉默只针对观察期内的指定动作，可能有点赞或过去互动。“第一次”仅指观察期后首次记录。样本不能代表当前平台全量用户。</p></details>`
+const a=g.follow.ranks[30],b=g.comment.ranks[30];
+html=hero('先在作者主页试试系列预览',`我从两周内看得多、没有新增关注的用户中，按主页访问次数和长观看次数各选了 ${a.k} 人。随后一周，两组分别有 ${a.sReach} 人和 ${a.vReach} 人符合再访条件。评论区两组仅差 ${b.sReach-b.vReach} 人。`)+
+`<div class="row between">${pick}${time}</div>
+<table><tr><th>入口</th><th>各选人数</th><th>按长观看选</th><th>按入口访问选</th><th>再访差</th></tr>
+${[a,b].map((r,i)=>`<tr><td>${i?'评论区':'作者主页'}</td><td>${r.k}</td><td>${r.vReach}</td><td>${r.sReach}</td><td><strong>+${r.sReach-r.vReach} 人</strong></td></tr>`).join('')}</table>
+<small>两份名单各取候选人数的 30%。表中比较的是符合条件的再访人数。作者主页按进入次数排序，评论区按有停留的记录数排序。</small>
+<div class="grid"><article><h2>哪些人进入了名单</h2>
+<p style="margin-bottom:16px">这两周有 ${g.high} 人长观看次数达到 ${fmt(g.threshold)} 次。其中 ${g.union} 人没评论过或没有新增关注，分布如下。</p>
+${bar('只关注，没评论',g.comment.total[0]-g.both,g.union)+bar('只评论，没关注',g.follow.total[0]-g.both,g.union)+bar('两者都没有',g.both,g.union,'grey')}
+<small>第三组在两份名单中都有，算总人数时只计一次。</small></article>
+<article><h2>多一次展示机会，能多一个关注吗？</h2>
+<p>两份名单中，后来新增关注的分别有 ${a.scene} 人和 ${a.volume} 人。这些用户的行为来自历史日志，系列预览还没有上线。</p>
+<p>当名额缩到 20% 时，按主页访问次数选出的名单里，实际关注的人数在两期分别少了 3 人和 2 人。所以我只把再访人数用于安排试验顺序。</p>
+<button class="link" onclick="scene=1;budget=20;go(1);render()">查看 20% 名额下的结果 →</button></article></div>
+<details><summary>样本与统计口径</summary><p>KuaiRand-1K 公开数据涵盖 2022 年 4 月 8 日至 5 月 8 日的 ${fmt(D.rows)} 条常规推荐记录，共 ${fmt(D.users)} 人。已排除随机推荐文件。两期有重叠，仅供复核。</p>
+<p>观察期有长观看记录的用户共 ${g.active} 人。按次数排序，取中间位置及以上，保留并列用户。18 秒以内的视频需看完，其他至少观看 18 秒。沉默只针对这两周的指定动作。</p>
+<p>再访要求前期到过该入口，后 7 天在首次对应互动前或整周没有互动时再次出现，且当条记录没有负反馈或对应互动。日志无法确认实际曝光。</p></details>`
 }
 if(page===1){
-html=hero('同等名额，谁更可能互动？','只使用观察期内的行为排名。验证期按人去重，发生一次对应互动即命中。',pick)+
-`<div class="row between panel">${scen}<label>名额占比　<select onchange="budget=+this.value;render()">${[20,30,50].map(v=>'<option value="'+v+'" '+(v===budget?'selected':'')+'>'+v+'%</option>').join('')}</select></label>${time}</div>
-<div class="tiles">${tile('未'+L+'候选',n,'高观看且该动作零次')+tile('每组名额',t.k,'两份名单重合 '+t.common+' 人')+tile('场景排序命中',t.scene+' 人','名单命中率 '+rate(t.scene,t.k))+tile('相对基准命中差',(delta>0?'+':'')+delta+' 人','相同名额 · 后 7 天')}</div>
-<div class="grid"><article><h2>两份名单的自然${L}率</h2><p style="margin-bottom:18px">全体候选中 ${h} / ${n} 人自然${L}（${rate(h,n)}）</p>
-${bar('长观看次数排序',t.volume,t.k,'grey',t.volume+' / '+t.k+' · '+rate(t.volume,t.k))+bar('场景行为排序',t.scene,t.k,'',t.scene+' / '+t.k+' · '+rate(t.scene,t.k))}
-<p>场景信号为${signals[scene]}。入选者中 ${t.signal} 人有信号，次数相同优先长观看多的人，最后按用户编号升序。</p>
-<div class="rule">两份名单共同命中 ${t.common_hit} 人，场景排序独有命中 ${t.scene-t.common_hit} 人，长观看排序独有命中 ${t.volume-t.common_hit} 人。</div></article>
-<article><h2>场景次数与后续${L}</h2><p>看过场景的人，后续行为是否不同？</p><table><tr><th>次数</th><th>人数</th><th>命中</th><th>自然${L}率</th></tr>${data.buckets.map(([a,b],i)=>'<tr><td>'+['0','1–5','6–20','21+'][i]+'</td><td>'+a+'</td><td>'+b+'</td><td>'+rate(b,a)+'</td></tr>').join('')}</table>
-<p>每一行按人计算，小样本组只用于提出假设。未观察到后续日志的人也保留在分母。</p></article></div>
-<article><div class="row between"><h2>入选后，还有机会展示引导吗？</h2><span class="pill">下一周 · 场景再访</span></div>
-<p>要求观察期有过场景行为，后 7 天再次${scene?'进入作者主页':'在评论区停留'}，当条无负反馈、未${L}，且早于该周首次${L}记录或整周无${L}。这是展示机会的近似估计，日志无法还原全部触发条件。</p>
-<div class="grid" style="margin:16px 0 0"><div>${bar('长观看排序 · 有机会',t.vReach,t.k,'grey')}</div><div>${bar('场景排序 · 有机会',t.sReach,t.k)}</div></div>
-<p>场景名单中，${t.sReach} 人有再访机会，其中 ${t.sNatural} 人后来已自然${L}，${t.sReach-t.sNatural} 人仍沉默。事后分组仅用于复盘，线上不能提前判断谁会沉默。</p></article>
-<div class="note"><b>如何解读</b>　${delta>0?'场景排序在这组预算下覆盖了更多自然互动者。':delta===0?'这组预算下两种规则命中数相同。':'这组预算下长观看排序更好，不建议直接替换。'} 高自然互动倾向不等于更容易被引导。两个窗口有部分日期和用户重叠，复核只用于检查稳定性。</div>`
+const action=scene?'访问主页':'在评论区停留';
+html=hero('两种选人方法的历史对照',`观察期内 ${n} 人没有${scene?'新增关注':'发表评论'}。随后一周，${h} 人有了${L}行为。下面比较两种方法各选中多少人。`)+
+`<div class="row between panel">${scen}${pick}<label>选取比例　<select onchange="budget=+this.value;render()">${[20,30,50].map(v=>'<option value="'+v+'" '+(v===budget?'selected':'')+'>'+v+'%</option>').join('')}</select></label></div>${time}
+<table><tr><th>排序依据</th><th>入选</th><th>符合再访条件</th><th>自然${L}</th><th>${L}率</th></tr>${['长观看次数',scene?'主页访问次数':'评论区停留次数'].map((label,i)=>{let count=i?t.scene:t.volume;return `<tr><td>${label}</td><td>${t.k}</td><td>${i?t.sReach:t.vReach}</td><td>${count}</td><td>${rate(count,t.k)}</td></tr>`}).join('')}</table>
+<p>按${action}的次数选人，多找到 ${t.sReach-t.vReach} 名符合再访条件的用户。实际${L}的人数${delta===0?'持平':(delta>0?'多了 ':'少了 ')+Math.abs(delta)+' 人'}。</p>
+<div class="grid"><article><h2>名单里有多少是同一批人？</h2><p>两份名单重合 ${t.common} 人，其中 ${t.common_hit} 人后续有${L}行为。只看各自独有的用户，按长观看次数选出的有 ${t.volume-t.common_hit} 人${L}，按入口行为选出的有 ${t.scene-t.common_hit} 人${L}。</p>
+<p>按入口行为选出的 ${t.sReach} 名符合再访条件的用户中，${t.sNatural} 人随后自然${L}，另有 ${t.sReach-t.sNatural} 人仍未${L}。</p></article>
+<article><h2>按${action}次数分组</h2><table><tr><th>前两周</th><th>人数</th><th>后续${L}</th><th>${L}率</th></tr>${data.buckets.map(([a,b],i)=>'<tr><td>'+['0 次','1–5 次','6–20 次','21 次以上'][i]+'</td><td>'+a+'</td><td>'+b+'</td><td>'+rate(b,a)+'</td></tr>').join('')}</table></article></div>
+<details><summary>排序、再访与分母</summary><p>依据${signals[scene]}排序。次数相同时优先长观看次数多的人，最后按用户编号升序。比例向上取整。验证期没有日志的人保留在分母。</p><p>前期有入口行为，随后一周再次${action}，当条没有负反馈或${L}，且早于该周首次${L}或整周没有${L}，计为有再访机会。自然${L}率按整份入选名单计算。</p></details>`
 }
-
 if(page===2){
-html=hero('给用户一个互动的理由','以下为独立设计的可点击概念稿。示例内容仅在本地演示，不会发送评论或产生真实关注。',scen)+
+html=hero('评论提示与作者系列预览','切换基础版和方案版可以对比改动。评论和关注仅在本页模拟。',scen)+
 `<div class="grid"><article><div class="row between panel"><b>模拟界面</b>${tabs(['基础版','方案版'],version,'setVersion')}</div>
 <div class="phone"><b>‹　${scene?'作者主页':'评论区'}</b><div class="pic"></div>
 ${scene?`<h3>山川日记　·　周末徒步</h3><small>分享轻徒步路线与沿途风景</small><div class="rule">最新作品　｜　日落前的山脊</div>
@@ -62,8 +106,8 @@ ${version?'<div class="hint" id="hint"><b>关注后，继续看这个系列</b><
 ${version?'<div class="hint" id="hint"><b>从一个问题开始</b><br><button onclick="fill()">问问路线</button> <button onclick="dismiss()">收起</button></div>':''}
 <input id="msg" maxlength="80" placeholder="分享你的想法" aria-label="评论内容"><button style="width:100%;margin-top:8px" id="action" class="primary" onclick="send()">模拟发布</button>`}
 <small id="result" role="status"></small></div></article>
-<article><div class="tag">运营假设　/　${L}</div><h2>${scene?'用户需要知道，关注之后能获得什么':'用户有话想说，却不知如何开头'}</h2>
-<p>日志只能看见行为，动机需要访谈验证。上线前邀请目标用户完成同一任务，观察他们如何理解入口，记录犹豫点。</p>
+<article><div class="tag">设计假设 · ${L}</div><h2>${scene?'用户需要知道，关注之后能获得什么':'用户有话想说，却不知如何开头'}</h2>
+<p>这个判断还需要用户访谈验证。上线前邀请目标用户完成同一任务，观察他们如何理解入口，记录犹豫点。</p>
 <ol class="steps"><li><b>入组条件</b>　近 14 天高观看、未${L}，且${signals[scene]}大于零。</li>
 <li><b>触发时机</b>　${scene?'再次主动进入未关注作者主页，且作者有真实可展示的系列内容。':'再次打开评论区并停留 5 秒，尚未输入内容。'}</li>
 <li><b>改动</b>　${scene?'关注按钮附近呈现系列价值，交代关注后的内容入口。':'提供与内容相关的问法，用户主动选择、编辑并确认。'}</li>
@@ -72,14 +116,14 @@ ${version?'<div class="hint" id="hint"><b>从一个问题开始</b><br><button o
 <button onclick="go(3);render()">查看验证计划　→</button></article></div>`
 }
 if(page===3){
-html=hero('引导带来了额外互动吗？','线下回测只验证人群排序。以下为线上随机实验预案，尚未在快手实施。',scen)+
-`<div class="grid"><article><div class="tag">01　/　人群与执行</div><h2>一次只测试一个场景</h2><p>先验证${L}场景。按近 14 天行为筛选，首次满足触发条件时，按用户随机分配 50% 基础版、50% 方案版。分组固定，控制组记录相同触发机会。双场景重叠用户同期只进一项试验。</p>
+html=hero('上线后的验证方案','计划先在作者主页做随机对照，再评估评论提示。两项实验均未上线。',scen)+
+`<div class="grid"><article><div class="tag">分组方式</div><h2>一次只测试一个场景</h2><p>按近 14 天行为筛选，首次满足触发条件时，按用户随机分配 50% 基础版、50% 方案版。分组固定，控制组记录相同触发机会。双场景重叠用户同期只进一项试验。</p>
 <div class="rule"><b>上线前</b><p>核验事件去重、实验分流、隐藏入口和退出逻辑。用最近基线率与最小有意义提升估算所需样本，预设双侧显著性 5%、统计功效 80%。</p></div>
-<div class="rule"><b>上线中</b><p>先小流量检查错发、重复提示与样本比例。触发后观察满 7 天，按最初随机分组统计，包括没有看到组件或中途退出的人。</p></div></article>
-<article><div class="tag">02　/　指标与决策</div><h2>7 日${L}用户率</h2><p>分子为分组后 7 天内${scene?'新增至少一次关注':'成功发表至少一条评论'}的去重用户数，分母为该组全部入组用户。两组比例相减得到增量百分点。</p>
+<div class="rule"><b>上线中</b><p>先小流量检查错发、重复提示与分组比例。触发后观察满 7 天，按最初随机分组统计，包括没有看到组件或中途退出的人。</p></div></article>
+<article><div class="tag">主要指标</div><h2>7 日${L}用户率</h2><p>分子为分组后 7 天内${scene?'新增至少一次关注':'成功发表至少一条评论'}的去重用户数，分母为该组全部入组用户。两组比例相减得到增量百分点。</p>
 <div class="rule"><b>过程指标</b><p>${scene?'系列信息展现 → 关注点击 → 关注成功 → 关注页回访':'话题提示展现 → 选用问法 → 编辑 → 评论成功'}，用于定位流失，不作为主指标。</p></div>
-<div class="rule"><b>体验护栏</b><p>${scene?'24 小时内取关率、负反馈率、次日回访率。':'重复评论占比、举报率、负反馈率、次日回访率。'} 上线前约定可接受的损失界限，异常时暂停。</p></div></article></div>
-<article><h2>复盘与下一步</h2><p>达到预设样本量后，报告组间差及 95% 置信区间。只有区间下限超过预设业务门槛且护栏通过才扩大流量。结果不明确时不扩量，复查触发覆盖和用户反馈。互动提高但质量受损时下线提示，优先调整引导内容。</p></article>`
+<div class="rule"><b>同时监测</b><p>${scene?'24 小时内取关率、负反馈率、次日回访率。':'重复评论占比、举报率、负反馈率、次日回访率。'} 上线前约定可接受的损失界限，异常时暂停。</p></div></article></div>
+<article class="section"><h2>何时扩大试验范围</h2><p>达到预设样本量后，报告组间差及 95% 置信区间。只有区间下限超过预设业务门槛且体验指标未超限才扩大流量。结果不明确时保留原版，复查触发覆盖和用户反馈。互动提高但质量受损时下线提示，优先调整引导内容。</p></article>`
 }
 $('app').innerHTML=html
 }
