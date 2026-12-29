@@ -3,30 +3,30 @@ html=hero('评论提示与作者系列预览','切换基础版和方案版可以
 `<div class="grid"><article><div class="row between panel"><b>模拟界面</b>${tabs(['基础版','方案版'],version,'setVersion')}</div>
 <div class="phone"><b>‹　${scene?'作者主页':'评论区'}</b><div class="pic"></div>
 ${scene?`<h3>山川日记　·　周末徒步</h3><small>分享轻徒步路线与沿途风景</small><div class="rule">最新作品　｜　日落前的山脊</div>
-${version?'<div class="hint" id="hint"><b>关注后，继续看这个系列</b><br>苏州周末徒步 · 共 6 条<br><small>可在关注页查看后续路线</small><br><button onclick="dismiss()">暂时不用</button></div>':''}
+${version?'<div class="hint" id="hint"><b>苏州周末徒步 · 共 6 条</b><br>下一站，去灵岩山看日落<br><small>关注后，新路线会出现在关注页</small><br><button onclick="dismiss()">暂时不用</button></div>':''}
 <button id="action" class="primary" style="width:100%;margin-top:12px" onclick="follow()">＋ 关注</button>`:
 `<b>周末去哪里看日落？</b><div class="rule">小林　<small>山顶的视野太好了</small></div>
-${version?'<div class="hint" id="hint"><b>从一个问题开始</b><br><button onclick="fill()">问问路线</button> <button onclick="dismiss()">收起</button></div>':''}
+${version?'<div class="hint" id="hint"><b>想了解这条路线？</b><br><button onclick="fill()">问问路线</button> <button onclick="dismiss()">收起</button></div>':''}
 <input id="msg" maxlength="80" placeholder="分享你的想法" aria-label="评论内容"><button style="width:100%;margin-top:8px" id="action" class="primary" onclick="send()">模拟发布</button>`}
 <small id="result" role="status"></small></div></article>
-<article><div class="tag">设计假设 · ${L}</div><h2>${scene?'用户需要知道，关注之后能获得什么':'用户有话想说，却不知如何开头'}</h2>
-<p>这个判断还需要用户访谈验证。上线前邀请目标用户完成同一任务，观察他们如何理解入口，记录犹豫点。</p>
-<ol class="steps"><li><b>入组条件</b>　近 14 天高观看、未${L}，且${signals[scene]}大于零。</li>
-<li><b>触发时机</b>　${scene?'再次主动进入未关注作者主页，且作者有真实可展示的系列内容。':'再次打开评论区并停留 5 秒，尚未输入内容。'}</li>
-<li><b>改动</b>　${scene?'关注按钮附近呈现系列价值，交代关注后的内容入口。':'提供与内容相关的问法，用户主动选择、编辑并确认。'}</li>
-<li><b>控制打扰</b>　同一用户 7 天最多一次，主动关闭后 30 天不再展示。已互动、已举报或点过不喜欢的相关内容不触发。</li>
-<li><b>失败处理</b>　${scene?'系列信息缺失则保留基础版。':'没有合适话题则保留原输入框，禁止自动发布。'}</li></ol>
+<article><div class="tag">${L}提示</div><h2>${scene?'把下一条视频的主题写在关注按钮旁':'给想问路线的人留个开头'}</h2>
+<p>${scene?'有人可能只喜欢眼前这条视频。试用时，我会先问他觉得这个账号还会发什么，再看系列介绍有没有帮他做决定。':'有人打开评论区只是想看别人怎么说。我想先听听他们上一次想留言却没发出去的原因，再决定要不要加这句提示。'}</p>
+<ol class="steps"><li><b>给谁看</b>　近两周长观看次数排在前一半，${scene?'进过作者主页，却没关注过新作者。':'看过评论区，却没发过评论。'}</li>
+<li><b>什么时候出现</b>　${scene?'用户再次打开尚未关注的作者主页，且作者有系列作品。':'再次打开评论区，停留 5 秒后还没开始输入。'}</li>
+<li><b>用户能做什么</b>　${scene?'看完系列介绍，可以关注，也可以点“暂时不用”收起介绍。':'点“问问路线”后，输入框只填入半句话。用户自己补完、确认后才会发布。'}</li>
+<li><b>多久提醒一次</b>　每人 7 天最多一次。主动关掉后，30 天内不再提醒。</li>
+<li><b>哪些情况不提醒</b>　已经互动过、举报过或点过“不喜欢”。${scene?'没有系列资料时也保留原页面。':'没有合适的话题时只显示原输入框。'}</li></ol>
 <button onclick="go(3);render()">查看验证计划　→</button></article></div>`
 }
 if(page===3){
-html=hero('上线后的验证方案','计划先在作者主页做随机对照，再评估评论提示。两项实验均未上线。',scen)+
-`<div class="grid"><article><div class="tag">分组方式</div><h2>一次只测试一个场景</h2><p>按近 14 天行为筛选，首次满足触发条件时，按用户随机分配 50% 基础版、50% 方案版。分组固定，控制组记录相同触发机会。双场景重叠用户同期只进一项试验。</p>
-<div class="rule"><b>上线前</b><p>核验事件去重、实验分流、隐藏入口和退出逻辑。用最近基线率与最小有意义提升估算所需样本，预设双侧显著性 5%、统计功效 80%。</p></div>
-<div class="rule"><b>上线中</b><p>先小流量检查错发、重复提示与分组比例。触发后观察满 7 天，按最初随机分组统计，包括没有看到组件或中途退出的人。</p></div></article>
-<article><div class="tag">主要指标</div><h2>7 日${L}用户率</h2><p>分子为分组后 7 天内${scene?'新增至少一次关注':'成功发表至少一条评论'}的去重用户数，分母为该组全部入组用户。两组比例相减得到增量百分点。</p>
-<div class="rule"><b>过程指标</b><p>${scene?'系列信息展现 → 关注点击 → 关注成功 → 关注页回访':'话题提示展现 → 选用问法 → 编辑 → 评论成功'}，用于定位流失，不作为主指标。</p></div>
-<div class="rule"><b>同时监测</b><p>${scene?'24 小时内取关率、负反馈率、次日回访率。':'重复评论占比、举报率、负反馈率、次日回访率。'} 上线前约定可接受的损失界限，异常时暂停。</p></div></article></div>
-<article class="section"><h2>何时扩大试验范围</h2><p>达到预设样本量后，报告组间差及 95% 置信区间。只有区间下限超过预设业务门槛且体验指标未超限才扩大流量。结果不明确时保留原版，复查触发覆盖和用户反馈。互动提高但质量受损时下线提示，优先调整引导内容。</p></article>`
+html=hero('怎么判断这次改动有没有用','我打算先测作者主页，再测评论区。以下是实验计划，两项都还没上线。',scen)+
+`<div class="grid"><article><div class="tag">分组方式</div><h2>同一个人只参加一项实验</h2><p>根据过去 14 天的记录选人。第一次满足展示条件时，随机让一半人用原版，一半人用新版。之后不换组。原版不显示提示，但会记下这次展示机会。</p>
+<div class="rule"><b>测试前</b><p>先查近期的${L}率，再定下提升多少才值得推广。用这两个数估算每组需要多少人（双侧检验，显著性水平 5%，统计功效 80%）。</p></div>
+<div class="rule"><b>第一批用户</b><p>先检查两组人数是否接近，有没有重复记录、提示发错人或关不掉的情况。分组后跟踪 7 天，没看到提示或中途离开的人也算在原组里。</p></div></article>
+<article><div class="tag">主要指标</div><h2>7 天内有多少人${scene?'关注了新作者':'发了评论'}</h2><p>每组用 7 天内至少${scene?'关注一位新作者':'成功发过一条评论'}的人数除以该组总人数。一个人${scene?'关注多位作者':'发多条评论'}也只算一次。最后比较新版和原版相差几个百分点。</p>
+<div class="rule"><b>如果效果不明显</b><p>${scene?'先查有多少人看到了系列介绍、点了关注，最后关注成功。再看他们有没有回到关注页。':'先查有多少人看到了提示、点了示例问法。再看有多少人开始编辑，最后又有多少人发了出去。'}</p></div>
+<div class="rule"><b>也要看副作用</b><p>${scene?'尤其要看有多少人关注后 24 小时内又取关了。':'尤其要看重复评论和举报有没有增加。'} 同时跟踪负反馈率和次日回访率，超过事先约定的容忍范围就暂停。</p></div></article></div>
+<article class="section"><h2>何时扩大试验范围</h2><p>样本收齐后，计算两组差值的 95% 置信区间。只有区间下限超过事先定好的提升目标，其他指标也在可接受范围内，才让更多人使用新版。如果结果还不明确，就保留原版，回头看提示出现的时机和用户反馈。</p></article>`
 }
 $('app').innerHTML=html
 }

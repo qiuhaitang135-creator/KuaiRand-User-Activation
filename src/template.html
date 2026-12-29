@@ -67,31 +67,32 @@ let time=`<small>2022 年　${dates}</small>`;
 let html='';
 if(page===0){
 const a=g.follow.ranks[30],b=g.comment.ranks[30];
-html=hero('先在作者主页试试系列预览',`我从两周内看得多、没有新增关注的用户中，按主页访问次数和长观看次数各选了 ${a.k} 人。随后一周，两组分别有 ${a.sReach} 人和 ${a.vReach} 人符合再访条件。评论区两组仅差 ${b.sReach-b.vReach} 人。`)+
+html=hero('为什么先改作者主页',`我想在关注按钮旁加一行系列介绍，让用户知道关注后还能看到什么。我对比了两份各 ${a.k} 人的名单。按主页访问次数选，下一周有 ${a.sReach} 人回到主页。按长观看次数选，回来的是 ${a.vReach} 人。评论区两种选法的再访人数只差 ${b.sReach-b.vReach} 人。`)+
 `<div class="row between">${pick}${time}</div>
-<table><tr><th>入口</th><th>各选人数</th><th>按长观看选</th><th>按入口访问选</th><th>再访差</th></tr>
+<table><tr><th>入口</th><th>各选人数</th><th>按观看次数</th><th>按访问次数</th><th>相差</th></tr>
 ${[a,b].map((r,i)=>`<tr><td>${i?'评论区':'作者主页'}</td><td>${r.k}</td><td>${r.vReach}</td><td>${r.sReach}</td><td><strong>+${r.sReach-r.vReach} 人</strong></td></tr>`).join('')}</table>
-<small>两份名单各取候选人数的 30%。表中比较的是符合条件的再访人数。作者主页按进入次数排序，评论区按有停留的记录数排序。</small>
-<div class="grid"><article><h2>哪些人进入了名单</h2>
-<p style="margin-bottom:16px">这两周有 ${g.high} 人长观看次数达到 ${fmt(g.threshold)} 次。其中 ${g.union} 人没评论过或没有新增关注，分布如下。</p>
+<small>每种方法都选前 30%，表中列出随后一周的再访人数。观看只算长观看，进评论区后有停留才算访问。</small>
+<div class="grid"><article><h2>筛选范围</h2>
+<p style="margin-bottom:16px">两周内有 ${g.high} 人的长观看次数达到 ${fmt(g.threshold)} 次。我把既发过评论、又关注过新作者的人排除后，还剩 ${g.union} 人。</p>
 ${bar('只关注，没评论',g.comment.total[0]-g.both,g.union)+bar('只评论，没关注',g.follow.total[0]-g.both,g.union)+bar('两者都没有',g.both,g.union,'grey')}
-<small>第三组在两份名单中都有，算总人数时只计一次。</small></article>
-<article><h2>多一次展示机会，能多一个关注吗？</h2>
-<p>两份名单中，后来新增关注的分别有 ${a.scene} 人和 ${a.volume} 人。这些用户的行为来自历史日志，系列预览还没有上线。</p>
-<p>当名额缩到 20% 时，按主页访问次数选出的名单里，实际关注的人数在两期分别少了 3 人和 2 人。所以我只把再访人数用于安排试验顺序。</p>
+<small>有 ${g.both} 人同时符合两组条件，总人数里只算一次。</small></article>
+<article><h2>两份名单里的关注人数</h2>
+<p>按主页访问次数选出的 ${a.k} 人里，${a.scene} 人在随后一周关注了新作者。按长观看次数选，${a.volume} 人点了关注。现有记录无法确认关注发生在哪个页面。</p>
+<p>如果只选前 20%，第一份名单里点关注的反而少了 ${g.follow.ranks[20].volume-g.follow.ranks[20].scene} 人。系列预览有没有用，还得等上线后做对照实验。</p>
 <button class="link" onclick="scene=1;budget=20;go(1);render()">查看 20% 名额下的结果 →</button></article></div>
 <details><summary>样本与统计口径</summary><p>KuaiRand-1K 公开数据涵盖 2022 年 4 月 8 日至 5 月 8 日的 ${fmt(D.rows)} 条常规推荐记录，共 ${fmt(D.users)} 人。已排除随机推荐文件。两期有重叠，仅供复核。</p>
 <p>观察期有长观看记录的用户共 ${g.active} 人。按次数排序，取中间位置及以上，保留并列用户。18 秒以内的视频需看完，其他至少观看 18 秒。沉默只针对这两周的指定动作。</p>
-<p>再访要求前期到过该入口，后 7 天在首次对应互动前或整周没有互动时再次出现，且当条记录没有负反馈或对应互动。日志无法确认实际曝光。</p></details>`
+<p>以作者主页为例，前两周进过主页，后一周又来过，就有可能看到提示。只统计本周首次关注之前的访问，整周没关注的人也算。排除访问时就关注或给了负反馈的记录。评论区同理。</p></details>`
 }
 if(page===1){
 const action=scene?'访问主页':'在评论区停留';
-html=hero('两种选人方法的历史对照',`观察期内 ${n} 人没有${scene?'新增关注':'发表评论'}。随后一周，${h} 人有了${L}行为。下面比较两种方法各选中多少人。`)+
+const method=scene?'主页访问次数':'评论区停留次数';
+html=hero('两份名单的对比',`前两周，有 ${n} 名经常看视频的用户没${scene?'关注过新作者':'发过评论'}。随后一周，${h} 人${scene?'点了关注':'发了评论'}。我用前两周的记录分别排了两份名单，看看各自选中了多少人。`)+
 `<div class="row between panel">${scen}${pick}<label>选取比例　<select onchange="budget=+this.value;render()">${[20,30,50].map(v=>'<option value="'+v+'" '+(v===budget?'selected':'')+'>'+v+'%</option>').join('')}</select></label></div>${time}
 <table><tr><th>排序依据</th><th>入选</th><th>符合再访条件</th><th>自然${L}</th><th>${L}率</th></tr>${['长观看次数',scene?'主页访问次数':'评论区停留次数'].map((label,i)=>{let count=i?t.scene:t.volume;return `<tr><td>${label}</td><td>${t.k}</td><td>${i?t.sReach:t.vReach}</td><td>${count}</td><td>${rate(count,t.k)}</td></tr>`}).join('')}</table>
-<p>按${action}的次数选人，多找到 ${t.sReach-t.vReach} 名符合再访条件的用户。实际${L}的人数${delta===0?'持平':(delta>0?'多了 ':'少了 ')+Math.abs(delta)+' 人'}。</p>
-<div class="grid"><article><h2>名单里有多少是同一批人？</h2><p>两份名单重合 ${t.common} 人，其中 ${t.common_hit} 人后续有${L}行为。只看各自独有的用户，按长观看次数选出的有 ${t.volume-t.common_hit} 人${L}，按入口行为选出的有 ${t.scene-t.common_hit} 人${L}。</p>
-<p>按入口行为选出的 ${t.sReach} 名符合再访条件的用户中，${t.sNatural} 人随后自然${L}，另有 ${t.sReach-t.sNatural} 人仍未${L}。</p></article>
-<article><h2>按${action}次数分组</h2><table><tr><th>前两周</th><th>人数</th><th>后续${L}</th><th>${L}率</th></tr>${data.buckets.map(([a,b],i)=>'<tr><td>'+['0 次','1–5 次','6–20 次','21 次以上'][i]+'</td><td>'+a+'</td><td>'+b+'</td><td>'+rate(b,a)+'</td></tr>').join('')}</table></article></div>
-<details><summary>排序、再访与分母</summary><p>依据${signals[scene]}排序。次数相同时优先长观看次数多的人，最后按用户编号升序。比例向上取整。验证期没有日志的人保留在分母。</p><p>前期有入口行为，随后一周再次${action}，当条没有负反馈或${L}，且早于该周首次${L}或整周没有${L}，计为有再访机会。自然${L}率按整份入选名单计算。</p></details>`
+<p>同样选 ${t.k} 人，按${method}排序，多了 ${t.sReach-t.vReach} 人再访。${delta===0?'两份名单里'+L+'的人数一样多。':(scene?'点关注':'发评论')+'的人'+(delta>0?'多了 ':'少了 ')+Math.abs(delta)+' 人。'}</p>
+<div class="grid"><article><h2>两份名单有 ${t.common} 人重合</h2><p>其中 ${t.common_hit} 人后来${scene?'点了关注':'发了评论'}。去掉重合的用户，按长观看次数选出的名单里有 ${t.volume-t.common_hit} 人${L}，按${method}选出的名单里有 ${t.scene-t.common_hit} 人${L}。</p>
+<p>再看第二份名单。回来过的 ${t.sReach} 人里，${t.sReach-t.sNatural} 人到这周结束时仍然没${scene?'关注新作者':'发过评论'}。</p></article>
+<article><h2>前两周的${method}</h2><table><tr><th>前两周</th><th>人数</th><th>后续${L}</th><th>${L}率</th></tr>${data.buckets.map(([a,b],i)=>'<tr><td>'+['0 次','1–5 次','6–20 次','21 次以上'][i]+'</td><td>'+a+'</td><td>'+b+'</td><td>'+rate(b,a)+'</td></tr>').join('')}</table></article></div>
+<details><summary>这些数字怎么算</summary><p>第二份名单按${signals[scene]}从多到少排。次数相同，先看长观看次数，再按用户编号从小到大排。名额向上取整。计算${L}率时，后一周没回来的人也算在总人数里。</p><p>前两周来过，随后一周又${action}，才算再访。只看本周首次${L}之前的访问，整周未${L}的人也计入。排除当次就有负反馈或${L}的记录。</p></details>`
 }
