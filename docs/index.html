@@ -39,26 +39,202 @@ td:first-child,th:first-child{text-align:left}
 .bar i{display:block;background:#416eab;height:100%}
 .bar .grey{background:#8998ac}
 .panel{margin-bottom:18px}
-.phone{width:min(100%,320px);margin:auto;border:1px solid #adb4bf;padding:18px;border-radius:19px;font-size:14px}
-.pic{height:120px;background:linear-gradient(170deg,transparent 65%,#163f3c 66%),linear-gradient(20deg,#507969 42%,transparent 43%),radial-gradient(circle at 75% 32%,#ffe8aa 0 10%,transparent 11%),linear-gradient(#f4b08a,#ffe4bd);border-radius:6px;margin:12px 0}
-.phone input{width:100%;margin-top:10px}
-.phone button{font-size:14px}
-.hint{background:#f1f5fb;padding:12px;margin-top:12px}
 .steps{padding-left:20px}.steps li{margin-bottom:12px}
 footer{padding:15px 0 28px;border-top:1px solid var(--line)}
 @media(max-width:760px){header>div{padding-top:12px;gap:0}nav{width:100%;gap:0;justify-content:space-between}nav button{padding:10px 0;font-size:14px}.grid{grid-template-columns:1fr;gap:0}main{padding:24px 0}td,th{padding:9px 4px;font-size:13px}.row{gap:7px}.tabs button{padding:4px 10px}.hero p{font-size:15px}h2{font-size:17px}}
+.stage{display:grid;grid-template-columns:44% 1fr;gap:40px;align-items:center}
+#app:has(.stage){padding:26px 0}
+.screen{position:relative;isolation:isolate;overflow:hidden;margin:auto;width:min(100%,380px,45vh);aspect-ratio:9/16;border-radius:23px;color:white;background:#171e26;font-size:14px;box-shadow:0 10px 32px #15203625;line-height:1.55}
+.screen button{border:none;background:transparent;padding:0;color:inherit;line-height:1.45}
+#play,canvas,.shade{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-x}
+.shade{pointer-events:none;background:linear-gradient(#0a152875,transparent 19%,transparent 53%,#080a0ea6 84%,#050607e6)}
+.screen svg{width:29px;height:29px;display:block;fill:currentColor;margin:auto}
+.screen .topline{position:absolute;top:3%;width:100%;text-align:center;font-weight:bold;font-size:16px;pointer-events:none;text-shadow:0 1px 7px #2227}
+.topline span{display:inline-block;border-bottom:2px solid white;padding-bottom:4px}
+.rail{position:absolute;bottom:15%;right:12px;display:grid;gap:17px;text-align:center;text-shadow:0 2px 6px #1118}
+.rail button{display:grid;gap:3px;place-items:center;font-size:12px;font-weight:600;filter:drop-shadow(0 1px 4px #0003)}
+.screen .avatar{display:grid;place-items:center;color:white;background:linear-gradient(155deg,#fec079 5%,#cc6a43 49%,#36505f 50%,#101d29);border:2px solid white;width:41px;height:41px;border-radius:50%;font-family:serif;font-weight:bold;font-size:18px}
+.rail .plus{position:absolute;bottom:-7px;line-height:17px;width:17px;background:#ff424a;border-radius:50%}
+.screen .liked svg{color:#ff494e}.screen .saved svg{color:#ffc145}
+.caption{position:absolute;bottom:10%;left:5%;width:75%;text-shadow:0 1px 5px #0006}
+.caption button{display:block;font-size:17px;font-weight:bold;margin:6px 0}
+.caption small{color:#fffd;display:block;margin-top:6px}
+.screen .bottomline{display:flex;align-items:center;justify-content:space-between;position:absolute;bottom:0;width:100%;padding:12px 17px;font-size:13px}
+.bottomline button{font-size:14px}
+.track{position:absolute;top:0;left:0;right:0;background:#fff5;height:2px}.track div{background:white;height:100%;width:0}
+.pause{font-size:42px;opacity:.9;filter:drop-shadow(0 1px 7px #0005)}
+.sheet{position:absolute;bottom:0;left:0;right:0;background:white;color:#202226;border-radius:17px 17px 0 0;padding:15px;max-height:86%;overflow:auto;box-shadow:0 -10px 70px #0003}
+.sheet .row{gap:8px}.sheet .close{font-size:23px;line-height:1}
+.sheet small{font-size:12px}
+.screen .send{background:#ee4146;color:white;padding:7px 14px;border-radius:20px;font-size:13px;flex:none}
+.screen .suggest{border-radius:8px;background:#f5f6f8;padding:10px 12px;margin:12px 0}
+.screen .suggest button{color:#2256a0}
+.screen .muted{color:#68737b;font-size:13px}
+.sheet form{display:flex;gap:7px;margin-top:12px}
+.sheet input{flex:1;min-width:0;border:none;background:#f3f4f6;border-radius:20px;font-size:14px}
+.reply{display:flex;gap:10px;margin:13px 0;align-items:start}
+.reply i{font-style:normal;border-radius:50%;background:#eadbd0;color:#734b30;line-height:31px;width:31px;text-align:center}
+.sheet #result{overflow-wrap:anywhere}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin:9px 0}
+.posts button{background:#17283a;position:relative;border-radius:5px;overflow:hidden;aspect-ratio:1}
+.posts span{position:absolute;bottom:5px;left:5px;color:white;font-size:12px}
+.intro h1{font-size:29px;margin:16px 0 10px}
+.intro .steps{margin-bottom:0}
+.intro .steps li{margin-bottom:6px}
+.intro .rule{margin-top:14px;padding-top:12px}
+@media(max-width:760px){.stage{display:flex;flex-direction:column;gap:22px}.screen{width:min(100%,370px,48svh)}#app:has(.stage){padding-top:14px}.intro{width:100%}.intro h1{font-size:23px}.rail{gap:13px}}
+@media(max-height:690px){.screen{width:min(100%,305px)}.caption{bottom:12%}.rail{gap:10px}}
+
 </style>
 <header><div><b>快手短视频用户互动分析</b><nav id="nav"></nav></div></header>
 <main id="app"></main>
 <footer>个人研究，未在快手上线　·　<a href="https://kuairand.com/">KuaiRand-1K</a>（Gao 等，CIKM 2022）　·　聚合数据 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer>
 <script>
 const D={"rows": 11713045, "users": 1000, "dates": 31, "first": 20220408, "last": 20220508, "main": {"base": 983, "active": 983, "high": 493, "threshold": 1094, "both": 42, "comment": {"total": [123, 23], "buckets": [[5, 0], [19, 1], [44, 10], [55, 12]], "ranks": {"20": {"k": 25, "volume": 4, "scene": 4, "common": 5, "common_hit": 0, "signal": 25, "vReach": 23, "vNatural": 3, "sReach": 24, "sNatural": 4}, "30": {"k": 37, "volume": 7, "scene": 7, "common": 10, "common_hit": 1, "signal": 37, "vReach": 34, "vNatural": 6, "sReach": 35, "sNatural": 6}, "50": {"k": 62, "volume": 10, "scene": 12, "common": 32, "common_hit": 4, "signal": 62, "vReach": 57, "vNatural": 8, "sReach": 60, "sNatural": 11}}}, "follow": {"total": [125, 36], "buckets": [[2, 0], [10, 2], [28, 10], [85, 24]], "ranks": {"20": {"k": 25, "volume": 7, "scene": 4, "common": 8, "common_hit": 1, "signal": 25, "vReach": 23, "vNatural": 6, "sReach": 25, "sNatural": 4}, "30": {"k": 38, "volume": 10, "scene": 11, "common": 15, "common_hit": 4, "signal": 38, "vReach": 34, "vNatural": 8, "sReach": 38, "sNatural": 11}, "50": {"k": 63, "volume": 13, "scene": 17, "common": 34, "common_hit": 9, "signal": 63, "vReach": 58, "vNatural": 10, "sReach": 62, "sNatural": 16}}}, "union": 206}, "check": {"base": 994, "active": 992, "high": 496, "threshold": 1099, "both": 43, "comment": {"total": [125, 21], "buckets": [[1, 0], [26, 2], [45, 7], [53, 12]], "ranks": {"20": {"k": 25, "volume": 3, "scene": 5, "common": 4, "common_hit": 0, "signal": 25, "vReach": 22, "vNatural": 3, "sReach": 24, "sNatural": 4}, "30": {"k": 38, "volume": 5, "scene": 7, "common": 11, "common_hit": 2, "signal": 38, "vReach": 35, "vNatural": 5, "sReach": 37, "sNatural": 6}, "50": {"k": 63, "volume": 13, "scene": 15, "common": 36, "common_hit": 11, "signal": 63, "vReach": 58, "vNatural": 12, "sReach": 62, "sNatural": 14}}}, "follow": {"total": [123, 47], "buckets": [[1, 0], [7, 5], [26, 10], [89, 32]], "ranks": {"20": {"k": 25, "volume": 12, "scene": 10, "common": 8, "common_hit": 5, "signal": 25, "vReach": 20, "vNatural": 8, "sReach": 24, "sNatural": 10}, "30": {"k": 37, "volume": 16, "scene": 16, "common": 14, "common_hit": 7, "signal": 37, "vReach": 31, "vNatural": 11, "sReach": 36, "sNatural": 16}, "50": {"k": 62, "volume": 23, "scene": 26, "common": 34, "common_hit": 12, "signal": 62, "vReach": 56, "vNatural": 18, "sReach": 61, "sNatural": 26}}}, "union": 205}}, $=id=>document.getElementById(id), names=['人群洞察','选人回测','交互原型','实验计划'], labels=['评论','关注'], keys=['comment','follow'], signals=['评论区有停留的记录数','进入作者主页的记录数'];
-let page=0,win=0,budget=30,scene=0,version=1;
+let page=2,win=0,budget=30,scene=1,version=1;
 const fmt=n=>n.toLocaleString('en-US'),rate=(n,t)=>t?(100*n/t).toFixed(1)+'%':'—',bar=(label,n,t,cls='',text=fmt(n)+' · '+rate(n,t))=>`<div class="row between"><span>${label}</span><b>${text}</b></div><div class="bar"><i class="${cls}" style="width:${t?n/t*100:0}%"></i></div>`,
 tabs=(items,current,fn)=>'<div class="tabs">'+items.map((s,i)=>`<button class="${i===current?'on':''}" onclick="${fn}(${i});render()">${s}</button>`).join('')+'</div>',
-go=i=>{page=i;window.scrollTo(0,0)},setWin=i=>win=i,setScene=i=>scene=i,setVersion=i=>version=i;
+go=i=>{if(i===2)opened=-1;page=i;window.scrollTo(0,0)},setWin=i=>win=i,setScene=i=>scene=i,setVersion=i=>{version=i;opened=scene};
+// Original procedural landscape. Cache the terrain, animate water and birds separately.
+function scenery(id){
+ const pic=document.createElement('canvas');pic.width=720;pic.height=1280
+ const c=pic.getContext('2d'),x=[263,429,318][id],y=[456,380,494][id]
+ let seed=113+id*734
+ const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+ const sky=c.createLinearGradient(0,0,0,850)
+ const colors=[['#364868','#9d7e90','#fe9263','#ffdb95','#e37d56'],['#1e405e','#5087a4','#e1cba8','#ffe2bb','#86a5b0'],['#122446','#42476d','#b87689','#ffa17b','#a27486']][id]
+ colors.forEach((a,i)=>sky.addColorStop([0,.3,.53,.68,1][i],a))
+ c.fillStyle=sky;c.fillRect(0,0,720,1280)
+ const light=c.createRadialGradient(x,y,38,x,y,348)
+ light.addColorStop(0,'#fff4afbd');light.addColorStop(1,'#ffb67500');c.fillStyle=light;c.fillRect(0,0,720,900)
+ for(let j=0;j<56;j++){
+ let u=rand()*880-140,v=rand()*470
+ c.fillStyle=j%2?'#fff1cd15':'#5636510c'
+ for(let i=0;i<80;i++){c.beginPath();c.ellipse(u+rand()*200,v+rand()*10,2+rand()*77,.2+rand()*1.3,-.035,0,7);c.fill()}
+ }
+ c.fillStyle='#fff6d3';c.beginPath();c.arc(x,y,43,0,7);c.fill()
+ function ridge(base,amp,phase,color,trees=0){
+  c.fillStyle=color;c.beginPath();c.moveTo(0,1280)
+  let z=0
+  for(let i=0;i<=720;i++){
+   z=z*.97+(rand()-.5)*4
+   let h=base+amp*(Math.sin(i*.006+phase)+.29*Math.cos(i*.016+phase)+.1*Math.sin(i*.04+id))+z
+   c.lineTo(i,h)
+   if(trees&&rand()<.32){
+    let height=trees*(.2+rand())
+    c.lineTo(i,h-height)
+    for(let j=1;j<=8;j++){
+      let tip=h-height*(1-j/10)
+      c.lineTo(i-height*j*.018,tip+rand()*6);c.lineTo(i,tip-3)
+      c.lineTo(i+height*j*.018,tip+rand()*6);c.lineTo(i,tip-3)
+    }
+    c.lineTo(i,h)
+   }
+  }
+  c.lineTo(720,1280);c.fill()
+ }
+ ridge(555,65,3.7+id,'#91677365');ridge(610,65,.3+id,'#754e6580')
+ ridge(676,87,5+id,'#4b445cbd',7)
+ const lake=c.createLinearGradient(0,717,0,1150)
+ lake.addColorStop(0,colors[3]);lake.addColorStop(.4,colors[1]);lake.addColorStop(1,'#203144')
+ c.fillStyle=lake;c.fillRect(0,717,720,563)
+ for(let i=0;i<5400;i++){
+  let u=rand()*720,v=rand()*410
+  c.fillStyle=Math.abs(u-x)<rand()*(42+v*.33)?'#fff4c350':'#55527624'
+  c.fillRect(u,718+v,rand()*32,rand()*2)
+ }
+ ridge(936,204,1+id*.22,'#283448',17);ridge(1040,187,4.7+id*.25,'#182334',48)
+ ridge(1170,80,2,'#101d24',100)
+ return pic
+}
+const backgrounds=[0,1,2].map(scenery)
+let frame=0,elapsed=0,paused=false,clip=0
+function animate(){
+ const cv=$('view'),c=cv.getContext('2d')
+ let prev=performance.now()
+ function draw(now){
+  if(!cv.isConnected)return
+  if(!paused)elapsed=(elapsed+Math.min(100,now-prev))%12000
+  prev=now
+  const t=elapsed/12000
+  c.drawImage(backgrounds[clip],0,0)
+  for(let j=0;j<8;j++){
+   let x=800-995*t+j*23,y=300+Math.abs(j-3)*13+Math.sin(6*t+j)*17,w=7+j%3*3
+   let wing=Math.sin(92*t+j)*6
+   c.beginPath();c.moveTo(x-w,y-wing);c.quadraticCurveTo(x-4,y-4,x,y+2);c.quadraticCurveTo(x+4,y-5,x+w,y-wing);c.strokeStyle='#362e42';c.lineWidth=2.4;c.stroke()
+  }
+  c.fillStyle='#ffedbc'
+  for(let j=0;j<115;j++){
+   c.globalAlpha=.36+.34*Math.sin(j*43+44*t)
+   c.fillRect([263,429,318][clip]+Math.sin(j*7)*j*.55,723+j*1.12,3+j%15,1.6)
+  }
+  c.globalAlpha=1
+  $('progress').style.width=t*100+'%'
+  if(!paused)frame=requestAnimationFrame(draw)
+ }
+ draw(prev)
+}
+
+const clips=['日落前的山脊','清晨的湖面','山里的蓝调时刻']
+const liked=[false,false,false],saved=[false,false,false],comments=['','','']
+let following=false,opened=-1
+const glyph=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`
+function openScene(i){scene=i;opened=i;render()}
+function changeClip(i){clip=(i+3)%3;elapsed=0;paused=false;opened=-1;render()}
+function pauseVideo(){
+ paused=!paused
+ $('play').innerHTML=paused?'<span class="pause">▶</span>':''
+ $('play').setAttribute('aria-label',paused?'播放':'暂停')
+ if(paused)cancelAnimationFrame(frame)
+ else animate()
+}
+function closePanel(){opened=-1;render()}
+function panel(){
+ if(opened<0)return ''
+ return `<div class="sheet" role="region" aria-label="${scene?'作者详情':'评论列表'}">
+ <div class="row between"><b>${scene?'作者主页':'评论 '+([126,68,205][clip]+Number(!!comments[clip]))}</b><button class="close" aria-label="关闭" onclick="closePanel()">×</button></div>
+ ${scene?`<div class="row" style="margin:14px 0"><div class="avatar">山</div><div><b>山川日记</b><br><small>苏州 · 周末徒步记录</small></div></div>
+ ${version&&!following?'<div class="suggest" id="hint"><b>苏州周末徒步 · 共 6 条</b><br>下一站，去灵岩山看日落<br><button onclick="dismiss()">暂时不用</button></div>':''}
+ <button id="action" style="width:100%" class="send" onclick="follow()">${following?'已关注':'＋ 关注'}</button>
+ <div class="posts">${clips.map((name,i)=>`<button onclick="changeClip(${i})"><canvas width="180" height="180" id="thumb${i}"></canvas><span>${name}</span></button>`).join('')}</div>`:
+ `<div class="reply"><i>林</i><div><small>小林　·　昨天</small><br>${['山顶的视野太好了','湖面像镜子一样','这个时间的天空真好看'][clip]}</div></div>
+ <div class="reply"><i style="background:#dce9eb;color:#32455a">七</i><div><small>七月　·　2 小时前</small><br>周末也想去走一趟</div></div>
+ ${version&&!comments[clip]?'<div class="suggest row between" id="hint"><button onclick="fill()">问问路线</button><button class="muted" onclick="dismiss()">收起</button></div>':''}
+ <form onsubmit="send();return false"><input id="msg" maxlength="80" placeholder="说点什么…" aria-label="评论内容"><button class="send" aria-label="模拟发布">发送</button></form>`}
+ <div id="result" role="status"></div></div>`
+}
+function feed(){
+ return `<div class="screen">
+ <canvas id="view" width="720" height="1280"></canvas><div class="shade"></div>
+ <button id="play" aria-label="${paused?'播放':'暂停'}" onclick="pauseVideo()">${paused?'<span class="pause">▶</span>':''}</button>
+ <div class="topline"><span>推荐</span></div>
+ <div class="caption"><button onclick="openScene(1)">@山川日记</button>${clips[clip]} · 苏州周末徒步<small>#徒步路线　#山野随拍</small></div>
+ <div class="rail">
+ <button aria-label="查看作者" class="avatar" onclick="openScene(1)">山${following?'':'<span class="plus">＋</span>'}</button>
+ <button aria-label="点赞" aria-pressed="${liked[clip]}" class="${liked[clip]?'liked':''}" onclick="liked[clip]=!liked[clip];render()">${glyph('M12 22 2 12C-4 4 6-2 12 5 18-2 28 4 22 12Z')}${[2631,1892,3622][clip]+Number(liked[clip])}</button>
+ <button aria-label="打开评论" onclick="openScene(0)">${glyph('M12 2C-1 2-3 17 9 20L8 23C28 19 26 2 12 2 M6 10h2v2H6z M11 10h2v2h-2z M16 10h2v2h-2z')}${[126,68,205][clip]+Number(!!comments[clip])}</button>
+ <button aria-label="收藏" aria-pressed="${saved[clip]}" class="${saved[clip]?'saved':''}" onclick="saved[clip]=!saved[clip];render()">${glyph('M12 1 15 8 23 9 17 15 19 23 12 19 5 23 7 15 1 9 9 8Z')}${[418,216,603][clip]+Number(saved[clip])}</button>
+ </div>
+ <div class="bottomline"><div class="track"><div id="progress"></div></div><button onclick="changeClip(clip-1)">‹ 上一条</button>0${clip+1} / 03<button onclick="changeClip(clip+1)">下一条 ›</button></div>
+ ${panel()}</div>`
+}
+function wireFeed(){
+ animate()
+ let y=0
+ $('play').onpointerdown=e=>{y=e.clientY}
+ $('play').onpointerup=e=>{if(Math.abs(y-e.clientY)>45){$('play').onclick=null;changeClip(clip+(y>e.clientY?1:-1))}}
+ if(opened===1)backgrounds.forEach((pic,i)=>$('thumb'+i).getContext('2d').drawImage(pic,0,200,720,720,0,0,180,180))
+ if(opened===0&&comments[clip])$('result').textContent='我　'+comments[clip]
+}
+function dismiss(){$('hint').remove();$('result').textContent='提示已收起'}
+function fill(){$('msg').value='想问问这条路线';$('msg').focus()}
+function send(){let v=$('msg').value.trim();if(!v||v==='想问问这条路线'){$('result').textContent='请补充自己的具体问题';return}
+ comments[clip]=v;render()}
+function follow(){following=!following;render();$('result').textContent=following?'已关注山川日记':'已取消关注'}
+
+
 function render(){
-$('nav').innerHTML=names.map((s,i)=>`<button class="${page===i?'on':''}" onclick="go(${i});render()">${s}</button>`).join('');
+$('nav').innerHTML=[2,0,1,3].map(i=>`<button class="${page===i?'on':''}" onclick="go(${i});render()">${names[i]}</button>`).join('');
 let g=win?D.check:D.main,L=labels[scene],data=g[keys[scene]], [n,h]=data.total, t=data.ranks[budget],delta=t.scene-t.volume;
 const dates=win?'04.18 – 05.01 → 05.02 – 05.08':'04.08 – 04.21 → 04.22 – 04.28';
 let hero=(a,b,c='')=>`<div class="hero"><div class="row between"><h1>${a}</h1>${c}</div><p>${b}</p></div>`,
@@ -97,24 +273,19 @@ html=hero('两份名单的对比',`前两周，有 ${n} 名经常看视频的用
 <details><summary>这些数字怎么算</summary><p>第二份名单按${signals[scene]}从多到少排。次数相同，先看长观看次数，再按用户编号从小到大排。名额向上取整。计算${L}率时，后一周没回来的人也算在总人数里。</p><p>前两周来过，随后一周又${action}，才算再访。只看本周首次${L}之前的访问，整周未${L}的人也计入。排除当次就有负反馈或${L}的记录。</p></details>`
 }
 if(page===2){
-html=hero('评论提示与作者系列预览','切换基础版和方案版可以对比改动。评论和关注仅在本页模拟。',scen)+
-`<div class="grid"><article><div class="row between panel"><b>模拟界面</b>${tabs(['基础版','方案版'],version,'setVersion')}</div>
-<div class="phone"><b>‹　${scene?'作者主页':'评论区'}</b><div class="pic"></div>
-${scene?`<h3>山川日记　·　周末徒步</h3><small>分享轻徒步路线与沿途风景</small><div class="rule">最新作品　｜　日落前的山脊</div>
-${version?'<div class="hint" id="hint"><b>苏州周末徒步 · 共 6 条</b><br>下一站，去灵岩山看日落<br><small>关注后，新路线会出现在关注页</small><br><button onclick="dismiss()">暂时不用</button></div>':''}
-<button id="action" class="primary" style="width:100%;margin-top:12px" onclick="follow()">＋ 关注</button>`:
-`<b>周末去哪里看日落？</b><div class="rule">小林　<small>山顶的视野太好了</small></div>
-${version?'<div class="hint" id="hint"><b>想了解这条路线？</b><br><button onclick="fill()">问问路线</button> <button onclick="dismiss()">收起</button></div>':''}
-<input id="msg" maxlength="80" placeholder="分享你的想法" aria-label="评论内容"><button style="width:100%;margin-top:8px" id="action" class="primary" onclick="send()">模拟发布</button>`}
-<small id="result" role="status"></small></div></article>
-<article><div class="tag">${L}提示</div><h2>${scene?'把下一条视频的主题写在关注按钮旁':'给想问路线的人留个开头'}</h2>
+html=`<div class="stage">${feed()}<div class="intro">
+<div class="row between">${tabs(['评论区','作者主页'],scene,'openScene')}${tabs(['基础版','方案版'],version,'setVersion')}</div>
+<h1>${scene?'作者主页的系列预览':'评论区的路线提示'}</h1>
+<p>点视频右侧的头像或评论图标，切换两版对比。上下滑动可换视频，轻点画面暂停。</p>
+<small>风景动画和互动数字仅供演示。操作只在本页生效。</small>
+<div class="rule"></div><h2>${scene?'把下一条视频的主题写在关注按钮旁':'给想问路线的人留个开头'}</h2>
 <p>${scene?'有人可能只喜欢眼前这条视频。试用时，我会先问他觉得这个账号还会发什么，再看系列介绍有没有帮他做决定。':'有人打开评论区只是想看别人怎么说。我想先听听他们上一次想留言却没发出去的原因，再决定要不要加这句提示。'}</p>
 <ol class="steps"><li><b>给谁看</b>　近两周长观看次数排在前一半，${scene?'进过作者主页，却没关注过新作者。':'看过评论区，却没发过评论。'}</li>
 <li><b>什么时候出现</b>　${scene?'用户再次打开尚未关注的作者主页，且作者有系列作品。':'再次打开评论区，停留 5 秒后还没开始输入。'}</li>
 <li><b>用户能做什么</b>　${scene?'看完系列介绍，可以关注，也可以点“暂时不用”收起介绍。':'点“问问路线”后，输入框只填入半句话。用户自己补完、确认后才会发布。'}</li>
 <li><b>多久提醒一次</b>　每人 7 天最多一次。主动关掉后，30 天内不再提醒。</li>
 <li><b>哪些情况不提醒</b>　已经互动过、举报过或点过“不喜欢”。${scene?'没有系列资料时也保留原页面。':'没有合适的话题时只显示原输入框。'}</li></ol>
-<button onclick="go(3);render()">查看验证计划　→</button></article></div>`
+<button onclick="go(3);render()">查看验证计划　→</button></div></div>`
 }
 if(page===3){
 html=hero('怎么判断这次改动有没有用','我打算先测作者主页，再测评论区。以下是实验计划，两项都还没上线。',scen)+
@@ -126,11 +297,9 @@ html=hero('怎么判断这次改动有没有用','我打算先测作者主页，
 <div class="rule"><b>也要看副作用</b><p>${scene?'尤其要看有多少人关注后 24 小时内又取关了。':'尤其要看重复评论和举报有没有增加。'} 同时跟踪负反馈率和次日回访率，超过事先约定的容忍范围就暂停。</p></div></article></div>
 <article class="section"><h2>何时扩大试验范围</h2><p>样本收齐后，计算两组差值的 95% 置信区间。只有区间下限超过事先定好的提升目标，其他指标也在可接受范围内，才让更多人使用新版。如果结果还不明确，就保留原版，回头看提示出现的时机和用户反馈。</p></article>`
 }
+cancelAnimationFrame(frame)
 $('app').innerHTML=html
+if(page===2)wireFeed()
 }
-function dismiss(){$('hint').remove();$('result').textContent='已关闭本次引导（演示）'}
-function fill(){$('msg').value='想问问这条路线';$('msg').focus()}
-function send(){let v=$('msg').value.trim();if(!v||v==='想问问这条路线'){$('result').textContent='请补充自己的具体问题';return}$('result').textContent='已模拟发布 · '+v;$('action').disabled=true}
-function follow(){let b=$('action'),on=b.textContent==='已关注';b.textContent=on?'＋ 关注':'已关注';$('result').textContent=on?'已模拟取消关注':'可在关注页继续看这个系列（演示）'}
 render()
 </script></html>

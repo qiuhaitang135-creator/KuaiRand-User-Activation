@@ -1,0 +1,42 @@
+.stage{display:grid;grid-template-columns:44% 1fr;gap:40px;align-items:center}
+#app:has(.stage){padding:26px 0}
+.screen{position:relative;isolation:isolate;overflow:hidden;margin:auto;width:min(100%,380px,45vh);aspect-ratio:9/16;border-radius:23px;color:white;background:#171e26;font-size:14px;box-shadow:0 10px 32px #15203625;line-height:1.55}
+.screen button{border:none;background:transparent;padding:0;color:inherit;line-height:1.45}
+#play,canvas,.shade{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-x}
+.shade{pointer-events:none;background:linear-gradient(#0a152875,transparent 19%,transparent 53%,#080a0ea6 84%,#050607e6)}
+.screen svg{width:29px;height:29px;display:block;fill:currentColor;margin:auto}
+.screen .topline{position:absolute;top:3%;width:100%;text-align:center;font-weight:bold;font-size:16px;pointer-events:none;text-shadow:0 1px 7px #2227}
+.topline span{display:inline-block;border-bottom:2px solid white;padding-bottom:4px}
+.rail{position:absolute;bottom:15%;right:12px;display:grid;gap:17px;text-align:center;text-shadow:0 2px 6px #1118}
+.rail button{display:grid;gap:3px;place-items:center;font-size:12px;font-weight:600;filter:drop-shadow(0 1px 4px #0003)}
+.screen .avatar{display:grid;place-items:center;color:white;background:linear-gradient(155deg,#fec079 5%,#cc6a43 49%,#36505f 50%,#101d29);border:2px solid white;width:41px;height:41px;border-radius:50%;font-family:serif;font-weight:bold;font-size:18px}
+.rail .plus{position:absolute;bottom:-7px;line-height:17px;width:17px;background:#ff424a;border-radius:50%}
+.screen .liked svg{color:#ff494e}.screen .saved svg{color:#ffc145}
+.caption{position:absolute;bottom:10%;left:5%;width:75%;text-shadow:0 1px 5px #0006}
+.caption button{display:block;font-size:17px;font-weight:bold;margin:6px 0}
+.caption small{color:#fffd;display:block;margin-top:6px}
+.screen .bottomline{display:flex;align-items:center;justify-content:space-between;position:absolute;bottom:0;width:100%;padding:12px 17px;font-size:13px}
+.bottomline button{font-size:14px}
+.track{position:absolute;top:0;left:0;right:0;background:#fff5;height:2px}.track div{background:white;height:100%;width:0}
+.pause{font-size:42px;opacity:.9;filter:drop-shadow(0 1px 7px #0005)}
+.sheet{position:absolute;bottom:0;left:0;right:0;background:white;color:#202226;border-radius:17px 17px 0 0;padding:15px;max-height:86%;overflow:auto;box-shadow:0 -10px 70px #0003}
+.sheet .row{gap:8px}.sheet .close{font-size:23px;line-height:1}
+.sheet small{font-size:12px}
+.screen .send{background:#ee4146;color:white;padding:7px 14px;border-radius:20px;font-size:13px;flex:none}
+.screen .suggest{border-radius:8px;background:#f5f6f8;padding:10px 12px;margin:12px 0}
+.screen .suggest button{color:#2256a0}
+.screen .muted{color:#68737b;font-size:13px}
+.sheet form{display:flex;gap:7px;margin-top:12px}
+.sheet input{flex:1;min-width:0;border:none;background:#f3f4f6;border-radius:20px;font-size:14px}
+.reply{display:flex;gap:10px;margin:13px 0;align-items:start}
+.reply i{font-style:normal;border-radius:50%;background:#eadbd0;color:#734b30;line-height:31px;width:31px;text-align:center}
+.sheet #result{overflow-wrap:anywhere}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin:9px 0}
+.posts button{background:#17283a;position:relative;border-radius:5px;overflow:hidden;aspect-ratio:1}
+.posts span{position:absolute;bottom:5px;left:5px;color:white;font-size:12px}
+.intro h1{font-size:29px;margin:16px 0 10px}
+.intro .steps{margin-bottom:0}
+.intro .steps li{margin-bottom:6px}
+.intro .rule{margin-top:14px;padding-top:12px}
+@media(max-width:760px){.stage{display:flex;flex-direction:column;gap:22px}.screen{width:min(100%,370px,48svh)}#app:has(.stage){padding-top:14px}.intro{width:100%}.intro h1{font-size:23px}.rail{gap:13px}}
+@media(max-height:690px){.screen{width:min(100%,305px)}.caption{bottom:12%}.rail{gap:10px}}
