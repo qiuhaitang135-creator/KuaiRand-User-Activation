@@ -40,3 +40,20 @@
 .intro .rule{margin-top:14px;padding-top:12px}
 @media(max-width:760px){.stage{display:flex;flex-direction:column;gap:22px}.screen{width:min(100%,370px,48svh)}#app:has(.stage){padding-top:14px}.intro{width:100%}.intro h1{font-size:23px}.rail{gap:13px}}
 @media(max-height:690px){.screen{width:min(100%,305px)}.caption{bottom:12%}.rail{gap:10px}}
+
+.screen .suggest{background:#fff9e6;border:2px solid #dd9817;padding:9px 12px;position:relative;margin-top:21px;padding-top:15px}
+.annotation{position:absolute;top:-12px;left:9px;color:#4d3106;background:#ffdc78;font-size:12px;font-weight:700;padding:2px 9px;border-radius:4px}
+.compare>div{display:flex;align-items:baseline;gap:12px;padding:9px 0}
+.compare b{flex:none;font-size:14px;padding:0 8px;border-radius:4px;background:#f0f2f5;color:#505968}
+.compare>div+div b{background:#ffdc78;color:#4d3106}
+.guide{font-size:14px;color:#2256a0}
+@media(max-width:760px){
+.intro{display:contents}
+.stage{gap:12px;align-items:stretch}
+.switches{order:-1}
+.switches .tabs button{font-size:13px;padding:5px 8px}
+.intro h1,.intro .rule,.intro p,.intro h2{margin:0}
+.intro .steps{margin-top:0}
+.screen{width:min(100%,370px,45svh)}
+}
+@media(max-width:355px){.switches .tabs button{padding:4px 5px}}

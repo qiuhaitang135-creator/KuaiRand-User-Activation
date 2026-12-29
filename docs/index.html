@@ -85,6 +85,23 @@ footer{padding:15px 0 28px;border-top:1px solid var(--line)}
 @media(max-width:760px){.stage{display:flex;flex-direction:column;gap:22px}.screen{width:min(100%,370px,48svh)}#app:has(.stage){padding-top:14px}.intro{width:100%}.intro h1{font-size:23px}.rail{gap:13px}}
 @media(max-height:690px){.screen{width:min(100%,305px)}.caption{bottom:12%}.rail{gap:10px}}
 
+.screen .suggest{background:#fff9e6;border:2px solid #dd9817;padding:9px 12px;position:relative;margin-top:21px;padding-top:15px}
+.annotation{position:absolute;top:-12px;left:9px;color:#4d3106;background:#ffdc78;font-size:12px;font-weight:700;padding:2px 9px;border-radius:4px}
+.compare>div{display:flex;align-items:baseline;gap:12px;padding:9px 0}
+.compare b{flex:none;font-size:14px;padding:0 8px;border-radius:4px;background:#f0f2f5;color:#505968}
+.compare>div+div b{background:#ffdc78;color:#4d3106}
+.guide{font-size:14px;color:#2256a0}
+@media(max-width:760px){
+.intro{display:contents}
+.stage{gap:12px;align-items:stretch}
+.switches{order:-1}
+.switches .tabs button{font-size:13px;padding:5px 8px}
+.intro h1,.intro .rule,.intro p,.intro h2{margin:0}
+.intro .steps{margin-top:0}
+.screen{width:min(100%,370px,45svh)}
+}
+@media(max-width:355px){.switches .tabs button{padding:4px 5px}}
+
 </style>
 <header><div><b>快手短视频用户互动分析</b><nav id="nav"></nav></div></header>
 <main id="app"></main>
@@ -94,7 +111,7 @@ const D={"rows": 11713045, "users": 1000, "dates": 31, "first": 20220408, "last"
 let page=2,win=0,budget=30,scene=1,version=1;
 const fmt=n=>n.toLocaleString('en-US'),rate=(n,t)=>t?(100*n/t).toFixed(1)+'%':'—',bar=(label,n,t,cls='',text=fmt(n)+' · '+rate(n,t))=>`<div class="row between"><span>${label}</span><b>${text}</b></div><div class="bar"><i class="${cls}" style="width:${t?n/t*100:0}%"></i></div>`,
 tabs=(items,current,fn)=>'<div class="tabs">'+items.map((s,i)=>`<button class="${i===current?'on':''}" onclick="${fn}(${i});render()">${s}</button>`).join('')+'</div>',
-go=i=>{if(i===2)opened=-1;page=i;window.scrollTo(0,0)},setWin=i=>win=i,setScene=i=>scene=i,setVersion=i=>{version=i;opened=scene};
+go=i=>{if(i===2){scene=opened=1;version=1;following=false;}page=i;window.scrollTo(0,0)},setWin=i=>win=i,setScene=i=>scene=i,setVersion=i=>preview(scene,i),selectIdea=i=>preview(1-i,1);
 // Original procedural landscape. Cache the terrain, animate water and birds separately.
 function scenery(id){
  const pic=document.createElement('canvas');pic.width=720;pic.height=1280
@@ -177,8 +194,15 @@ function animate(){
 
 const clips=['日落前的山脊','清晨的湖面','山里的蓝调时刻']
 const liked=[false,false,false],saved=[false,false,false],comments=['','','']
-let following=false,opened=-1
+let following=false,opened=1
 const glyph=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`
+function preview(i,v){
+ scene=opened=i
+ version=v
+ if(scene)following=false
+ else comments[clip]=''
+ render()
+}
 function openScene(i){scene=i;opened=i;render()}
 function changeClip(i){clip=(i+3)%3;elapsed=0;paused=false;opened=-1;render()}
 function pauseVideo(){
@@ -194,12 +218,12 @@ function panel(){
  return `<div class="sheet" role="region" aria-label="${scene?'作者详情':'评论列表'}">
  <div class="row between"><b>${scene?'作者主页':'评论 '+([126,68,205][clip]+Number(!!comments[clip]))}</b><button class="close" aria-label="关闭" onclick="closePanel()">×</button></div>
  ${scene?`<div class="row" style="margin:14px 0"><div class="avatar">山</div><div><b>山川日记</b><br><small>苏州 · 周末徒步记录</small></div></div>
- ${version&&!following?'<div class="suggest" id="hint"><b>苏州周末徒步 · 共 6 条</b><br>下一站，去灵岩山看日落<br><button onclick="dismiss()">暂时不用</button></div>':''}
+ ${version&&!following?'<div class="suggest" id="hint"><span class="annotation">新增 · 系列预览</span><b>苏州周末徒步 · 共 6 条</b><br>下一站，去灵岩山看日落<br><button onclick="dismiss()">暂时不用</button></div>':''}
  <button id="action" style="width:100%" class="send" onclick="follow()">${following?'已关注':'＋ 关注'}</button>
  <div class="posts">${clips.map((name,i)=>`<button onclick="changeClip(${i})"><canvas width="180" height="180" id="thumb${i}"></canvas><span>${name}</span></button>`).join('')}</div>`:
  `<div class="reply"><i>林</i><div><small>小林　·　昨天</small><br>${['山顶的视野太好了','湖面像镜子一样','这个时间的天空真好看'][clip]}</div></div>
  <div class="reply"><i style="background:#dce9eb;color:#32455a">七</i><div><small>七月　·　2 小时前</small><br>周末也想去走一趟</div></div>
- ${version&&!comments[clip]?'<div class="suggest row between" id="hint"><button onclick="fill()">问问路线</button><button class="muted" onclick="dismiss()">收起</button></div>':''}
+ ${version&&!comments[clip]?'<div class="suggest" id="hint"><span class="annotation">新增 · 评论开头</span><div class="row between"><button onclick="fill()">问问路线</button><button class="muted" onclick="dismiss()">收起</button></div></div>':''}
  <form onsubmit="send();return false"><input id="msg" maxlength="80" placeholder="说点什么…" aria-label="评论内容"><button class="send" aria-label="模拟发布">发送</button></form>`}
  <div id="result" role="status"></div></div>`
 }
@@ -274,15 +298,19 @@ html=hero('两份名单的对比',`前两周，有 ${n} 名经常看视频的用
 }
 if(page===2){
 html=`<div class="stage">${feed()}<div class="intro">
-<div class="row between">${tabs(['评论区','作者主页'],scene,'openScene')}${tabs(['基础版','方案版'],version,'setVersion')}</div>
-<h1>${scene?'作者主页的系列预览':'评论区的路线提示'}</h1>
-<p>点视频右侧的头像或评论图标，切换两版对比。上下滑动可换视频，轻点画面暂停。</p>
-<small>风景动画和互动数字仅供演示。操作只在本页生效。</small>
-<div class="rule"></div><h2>${scene?'把下一条视频的主题写在关注按钮旁':'给想问路线的人留个开头'}</h2>
-<p>${scene?'有人可能只喜欢眼前这条视频。试用时，我会先问他觉得这个账号还会发什么，再看系列介绍有没有帮他做决定。':'有人打开评论区只是想看别人怎么说。我想先听听他们上一次想留言却没发出去的原因，再决定要不要加这句提示。'}</p>
+<div class="switches row between">${tabs(['作者主页','评论区'],1-scene,'selectIdea')}${tabs(['改动前','改动后'],version,'setVersion')}</div>
+<h1>${scene?'关注前，先看看作者下次拍什么':'想问路线，点一下就能起个头'}</h1>
+<div class="compare">
+<div><b>改动前</b><span>${scene?'主页只有作者简介和已发布的作品。':'评论框里只有一句“说点什么…”。'}</span></div>
+<div><b>改动后</b><span>${scene?'在关注按钮上方，补上系列名称、集数和下一期的主题。':'在输入框上方加了“问问路线”。点一下，填入半句话，剩下的由用户补充。'}</span></div>
+</div>
+<p class="guide">${opened<0?'点头像看系列预览，点评论图标试用快捷问句。':!version?'点“改动后”对照同一位置。':scene?'点“暂时不用”收起预览，或点“关注”试用。':'点“问问路线”，补完问题，再点发送。'} 关闭面板可上下滑动换视频。</p>
+<small>黄色标注只用于讲解。画面和互动数字为示例，切换方案会重置当前场景。</small>
+<div class="rule"></div><h2>${scene?'为什么选在关注前':'为什么只填半句话'}</h2>
+<p>${scene?'喜欢一条徒步视频的人，未必想长期关注作者。我想看看，提前告诉他下一条路线，会不会影响他的决定。':'我想帮那些有问题但懒得打字的人少打几个字。留半句让用户自己补充，也能避免评论区出现一排相同的问句。'}</p>
 <ol class="steps"><li><b>给谁看</b>　近两周长观看次数排在前一半，${scene?'进过作者主页，却没关注过新作者。':'看过评论区，却没发过评论。'}</li>
 <li><b>什么时候出现</b>　${scene?'用户再次打开尚未关注的作者主页，且作者有系列作品。':'再次打开评论区，停留 5 秒后还没开始输入。'}</li>
-<li><b>用户能做什么</b>　${scene?'看完系列介绍，可以关注，也可以点“暂时不用”收起介绍。':'点“问问路线”后，输入框只填入半句话。用户自己补完、确认后才会发布。'}</li>
+
 <li><b>多久提醒一次</b>　每人 7 天最多一次。主动关掉后，30 天内不再提醒。</li>
 <li><b>哪些情况不提醒</b>　已经互动过、举报过或点过“不喜欢”。${scene?'没有系列资料时也保留原页面。':'没有合适的话题时只显示原输入框。'}</li></ol>
 <button onclick="go(3);render()">查看验证计划　→</button></div></div>`

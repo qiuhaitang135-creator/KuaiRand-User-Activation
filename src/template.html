@@ -51,7 +51,7 @@ const D=__DATA__, $=id=>document.getElementById(id), names=['人群洞察','选�
 let page=2,win=0,budget=30,scene=1,version=1;
 const fmt=n=>n.toLocaleString('en-US'),rate=(n,t)=>t?(100*n/t).toFixed(1)+'%':'—',bar=(label,n,t,cls='',text=fmt(n)+' · '+rate(n,t))=>`<div class="row between"><span>${label}</span><b>${text}</b></div><div class="bar"><i class="${cls}" style="width:${t?n/t*100:0}%"></i></div>`,
 tabs=(items,current,fn)=>'<div class="tabs">'+items.map((s,i)=>`<button class="${i===current?'on':''}" onclick="${fn}(${i});render()">${s}</button>`).join('')+'</div>',
-go=i=>{if(i===2)opened=-1;page=i;window.scrollTo(0,0)},setWin=i=>win=i,setScene=i=>scene=i,setVersion=i=>{version=i;opened=scene};
+go=i=>{if(i===2){scene=opened=1;version=1;following=false;}page=i;window.scrollTo(0,0)},setWin=i=>win=i,setScene=i=>scene=i,setVersion=i=>preview(scene,i),selectIdea=i=>preview(1-i,1);
 function render(){
 $('nav').innerHTML=[2,0,1,3].map(i=>`<button class="${page===i?'on':''}" onclick="go(${i});render()">${names[i]}</button>`).join('');
 let g=win?D.check:D.main,L=labels[scene],data=g[keys[scene]], [n,h]=data.total, t=data.ranks[budget],delta=t.scene-t.volume;
